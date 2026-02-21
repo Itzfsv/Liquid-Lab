@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Liquid Lab</title>
+
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family:Arial,sans-serif; }
+body { background:#0e0e0e; color:white; }
+header { padding:20px 10%; background:black; display:flex; justify-content:space-between; align-items:center; }
+header h1 { color:#00ff88; }
+nav a { color:white; margin-left:20px; text-decoration:none; transition:0.3s; }
+nav a:hover { color:#00ff88; }
+.hero { text-align:center; padding:100px 10%; background:linear-gradient(135deg,#00ff88,#111); }
+.hero h2 { font-size:3rem; }
+.products { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:30px; padding:60px 10%; }
+.card { background:#1a1a1a; padding:20px; border-radius:8px; text-align:center; transition:0.3s; }
+.card:hover { transform:scale(1.05); }
+.card img { width:100%; border-radius:6px; }
+select { margin-top:10px; padding:5px; border-radius:5px; border:none; font-weight:bold; }
+.btn { display:inline-block; margin-top:15px; padding:10px 20px; background:#00ff88; color:black; text-decoration:none; border-radius:4px; font-weight:bold; }
+footer { text-align:center; padding:20px; background:black; font-size:0.8rem; }
+.disclaimer { background:#ff3c00; padding:15px; text-align:center; font-weight:bold; }
+</style>
+</head>
+<body>
+
+<div class="disclaimer">
+⚠️ FOR ORAL CONSUMPTION ONLY. DO NOT INJECT. THIS IS A DRINK.
+</div>
+
+<header>
+<h1>Liquid Lab</h1>
+<nav>
+<a href="#">Home</a>
+<a href="#">Shop</a>
+<a href="#">Contact</a>
+</nav>
+</header>
+
+<section class="hero">
+<h2>Clinically Dosed Hydration</h2>
+<p>Micro-dosed flavor. Maximum placebo gains.</p>
+</section>
+
+<section class="products">
+
+<!-- Blue Razz Serum Reta Edition -->
+<div class="card">
+    <img src="https://via.placeholder.com/300x300" alt="Blue Razz Serum Reta Edition">
+    <h3>Blue Razz Serum Reta Edition</h3>
+    <p>Select Dosage (mg):</p>
+    <select id="blueRazzSelect">
+        <option value="10">10mg</option>
+        <option value="20">20mg</option>
+        <option value="30">30mg</option>
+        <option value="40">40mg</option>
+        <option value="50">50mg</option>
+        <option value="60">60mg</option>
+        <option value="70">70mg</option>
+        <option value="80">80mg</option>
+        <option value="90">90mg</option>
+        <option value="100">100mg</option>
+    </select>
+    <p>Price: $<span id="blueRazzPrice">66.00</span></p>
+    <a id="buyButton" class="btn" target="_blank" href="#">Buy Now</a>
+</div>
+
+<!-- Cherry Electrolyte Compound -->
+<div class="card">
+<img src="https://via.placeholder.com/300x300" alt="Cherry Electrolyte Compound">
+<h3>Cherry Electrolyte Compound</h3>
+<p>5mL | Gym Grade</p>
+<a href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=georgeseimo%40yahoo.com&item_name=Cherry+Electrolyte+Compound&amount=6.99&currency_code=USD" class="btn" target="_blank">Buy Now</a>
+</div>
+
+<!-- Lime Performance Solution -->
+<div class="card">
+<img src="https://via.placeholder.com/300x300" alt="Lime Performance Solution">
+<h3>Lime Performance Solution</h3>
+<p>5mL | Clinically Hydrated</p>
+<a href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=georgeseimo%40yahoo.com&item_name=Lime+Performance+Solution&amount=6.99&currency_code=USD" class="btn" target="_blank">Buy Now</a>
+</div>
+
+</section>
+
+<footer>
+© 2026 Liquid Lab | Not affiliated with any pharmaceutical company
+</footer>
+
+<script>
+// Dynamic PayPal pricing for Blue Razz Serum Reta Edition
+const select = document.getElementById('blueRazzSelect');
+const priceSpan = document.getElementById('blueRazzPrice');
+const buyButton = document.getElementById('buyButton');
+const paypalBusiness = 'georgeseimo@yahoo.com';
+
+function updatePriceAndLink() {
+    const mg = parseInt(select.value);
+    const price = (mg * 6.6).toFixed(2);
+    priceSpan.textContent = price;
+
+    const link = `https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=${encodeURIComponent(paypalBusiness)}&item_name=Blue+Razz+Serum+Reta+Edition+${mg}mg&amount=${price}&currency_code=USD`;
+    buyButton.href = link;
+}
+
+// Initialize
+updatePriceAndLink();
+select.addEventListener('change', updatePriceAndLink);
+</script>
+
+</body>
+</html>
